@@ -2,8 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Urban Analytics Suite · Service capacity planner</title>
-<meta name="description" content="Explore a municipal service forecast, compare demand with daily capacity, and inspect a seven-day holdout for water, roads and waste services.">
+<title>Municipal service capacity planner | Urban Analytics Suite</title>
+<meta name="description" content="Compare two forecasts of daily demand for water, roads and waste services. Adjust your team’s capacity and export a weekly plan using simulated data.">
+<link rel="canonical" href="https://aderovick.github.io/urban-analytics-suite/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aderovick.github.io/urban-analytics-suite/">
+<meta property="og:title" content="Municipal service capacity planner | Urban Analytics Suite">
+<meta property="og:description" content="Compare two forecasts of daily demand for water, roads and waste services. Adjust your team’s capacity and export a weekly plan using simulated data.">
+<meta name="author" content="Victor Odhiambo Adero">
 <link rel="stylesheet" href="planner.css"><script defer src="planner.js"></script>
 </head><body>
 <header><nav><a href="./" class="logo"><svg aria-hidden="true" width="33" height="33" viewBox="0 0 32 32"><path fill="#d2ee81" d="M1 1h17v11H1zm21 0h9v18h-9zM1 16h8v15H1zm12 0h5v15h-5zm9 7h9v8h-9z"/></svg> Urban Analytics</a><a href="https://github.com/AderoVick/urban-analytics-suite">Source code ↗</a></nav>
@@ -27,4 +33,4 @@
 <div class="scroll"><table><thead><tr><th>Day</th><th>Expected</th><th>Capacity</th><th>Excess</th><th>Spare</th></tr></thead><tbody id="rows"></tbody></table></div></section>
 <details><summary>How to interpret the plan</summary><p>These fictional counts cover 84 days, three service areas and three types of municipal requests. Choose a group to set capacity to its rounded daily average over the last four observed weeks. Change it to test your own staffing limit.</p><p>For each group the model uses a separate mean for each weekday and fits an ARMA(1,1) model to the remaining variation. The alternative repeats last week’s daily counts. Both methods forecast seven days without seeing the test week. They then refit with all 84 days for the plan above. Group forecasts are fitted independently and may differ from the sum of smaller groups.</p><p>The plan rounds each daily prediction to a whole request. Excess is summed day by day, assuming unused capacity cannot be transferred. The chart shows expected demand, with no allowance for backlog or forecasting uncertainty. One test week provides limited evidence of future accuracy.</p></details>
 </section></main>
-<footer><a href="https://aderovick.github.io/portfolio/">Victor Odhiambo Adero ↗</a><span>Municipal service planning</span></footer></body></html>
+<footer><a href="https://aderovick.github.io/portfolio/">Victor Odhiambo Adero ↗</a><a href="https://aderovick.github.io/monitoring-evaluation/">Monitoring and evaluation ↗</a></footer></body></html>
