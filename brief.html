@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Brief: how far can you trust a weekly service plan? | Victor Odhiambo Adero</title>
-  <meta name="description" content="A two-page summary of a known-truth evaluation of a municipal service planner: its forecasts are close to the best possible, a one-week check is weak evidence, and capacity set from point forecasts overloads teams in most weeks.">
+  <meta name="description" content="A two-page summary of a known-truth evaluation of a municipal service planner: its forecasts are close to a benchmark that knows the true process, a one-week check is weak evidence, and capacity set from point forecasts overloads teams in most weeks.">
   <meta name="author" content="Victor Odhiambo Adero">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://aderovick.github.io/urban-analytics-suite/brief.html">
@@ -39,10 +39,10 @@
     <p>A team that handles water, waste or road requests needs to know how many crews to roster next week. Small planning tools forecast each day's requests, show how the forecast did last week and let a manager type in a daily capacity. The <a href="index.html">Urban Analytics Suite planner</a> is one. With real data, nobody knows the true demand, so each of these steps is judged on one noisy history. This study used simulated cities whose true demand process is known, so every step could be checked against the truth.</p>
 
     <h2>What was tested</h2>
-    <p>100 simulated cities from the planner's own generator: three areas, three services, weekday patterns, disturbances that last a few days, and count noise. At 12 weekly points, the planner's own code forecast all 16 area and service selections a week ahead: <strong>weekday means plus ARMA</strong> (its main forecast), the <strong>previous week</strong> (its alternative), <strong>weekday means alone</strong>, and an <strong>oracle</strong> that knows the true process and shows the error no method can avoid. Nine rules for setting capacity were scored on how often they left a team overloaded and how much capacity they left idle.</p>
+    <p>100 simulated cities from the planner's own generator: three areas, three services, weekday patterns, disturbances that last a few days, and count noise. At 12 weekly points, the planner's own code forecast all 16 area and service selections a week ahead: <strong>weekday means plus ARMA</strong> (its main forecast), the <strong>previous week</strong> (its alternative), <strong>weekday means alone</strong>, and an <strong>oracle</strong> that uses the true process as a benchmark. Nine rules for setting capacity were scored on how often they left a team overloaded and how much capacity they left idle.</p>
 
     <div class="tiles">
-      <div class="tile"><strong>0.73×</strong><span>the error of repeating last week, within 4.3% of the best possible forecast</span></div>
+      <div class="tile"><strong>0.73×</strong><span>the error of repeating last week, within 4.3% of the oracle's error</span></div>
       <div class="tile"><strong>84.5%</strong><span>of one-week checks named the better of the planner's two forecasts</span></div>
       <div class="tile"><strong>68.1%</strong><span>of weeks had an overloaded day when capacity matched the largest point forecast</span></div>
     </div>

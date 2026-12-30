@@ -31,7 +31,7 @@ A known-truth simulation (100 synthetic cities × 12 weekly forecasts × 16 seri
 * **The default capacity overloads nearly every week.** Setting capacity to the mean of the last 28 days left a team with at least one overloaded day in 98.6% of weeks. Covering the largest point forecast cut that to 68.1%; covering the largest upper 90% bound cut it to 15.9%, for 1.61× the average demand in capacity.
 * **The ranges are slightly narrow but usable.** ARMA's 80% and 95% ranges held the count 77.4% and 93.2% of the time, falling shortest on busy weekdays. The overload chances they imply matched what happened (3.56 predicted against 3.42 observed overloaded days per team-week at the default capacity), so the planner now shows each day's chance of overload.
 
-All data are synthetic. The oracle knows the true process and shows the error no method can remove.
+All data are synthetic. The oracle provides a reference forecast using the true process.
 <!-- key-results:end -->
 
 ## What the planner shows

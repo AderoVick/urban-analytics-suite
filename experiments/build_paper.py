@@ -244,7 +244,7 @@ README_RESULTS = """A known-truth simulation ({{seeds}} synthetic cities × {{or
 * **The default capacity overloads nearly every week.** Setting capacity to the mean of the last 28 days left a team with at least one overloaded day in {{oweek_team_default}}% of weeks. Covering the largest point forecast cut that to {{oweek_team_peak_point}}%; covering the largest upper 90% bound cut it to {{oweek_team_peak_q90}}%, for {{capratio_team_peak_q90}}× the average demand in capacity.
 * **The ranges are slightly narrow but usable.** ARMA's 80% and 95% ranges held the count {{cov_arma80_all}}% and {{cov_arma95_all}}% of the time, falling shortest on busy weekdays. The overload chances they imply matched what happened ({{pp_dpred_team_default}} predicted against {{pp_dobs_team_default}} observed overloaded days per team-week at the default capacity), so the planner now shows each day's chance of overload.
 
-All data are synthetic. The oracle knows the true process and shows the error no method can remove."""
+All data are synthetic. The oracle provides a reference forecast using the true process."""
 
 
 def fill_readme(values: dict) -> None:
