@@ -12,7 +12,7 @@
 <meta name="author" content="Victor Odhiambo Adero">
 <link rel="stylesheet" href="planner.css"><script defer src="planner.js"></script>
 </head><body>
-<header><nav><a href="./" class="logo"><svg aria-hidden="true" width="33" height="33" viewBox="0 0 32 32"><path fill="#d2ee81" d="M1 1h17v11H1zm21 0h9v18h-9zM1 16h8v15H1zm12 0h5v15h-5zm9 7h9v8h-9z"/></svg> Urban Analytics</a><a href="https://github.com/AderoVick/urban-analytics-suite">Source code ↗</a></nav>
+<header><nav><a href="./" class="logo"><svg aria-hidden="true" width="33" height="33" viewBox="0 0 32 32"><path fill="#d2ee81" d="M1 1h17v11H1zm21 0h9v18h-9zM1 16h8v15H1zm12 0h5v15h-5zm9 7h9v8h-9z"/></svg> Urban Analytics</a><span class="navlinks"><a href="#research">Research</a><a href="paper.html">Paper</a><a href="https://github.com/AderoVick/urban-analytics-suite">Source code ↗</a></span></nav>
 <div class="hero"><div><small>OPERATIONS &nbsp; / &nbsp; SIMULATED CITY</small><h1>Service capacity planner</h1><p>Where could demand exceed a team’s daily capacity?</p></div><a class="data" href="data/requests.csv" download>Source data ↓</a></div></header>
 <main><div class="controls">
 <label>Area<select id="area"><option value="All">All areas</option><option>Central</option><option>East</option><option>West</option></select></label>
@@ -25,12 +25,28 @@
 <div class="summary" aria-live="polite"><div>Expected requests<strong id="total"></strong></div><div>Above capacity<strong id="extra"></strong></div><div>Overloaded days<strong id="days"></strong></div><div>Peak day<strong id="peak"></strong></div></div>
 <div class="grid"><article><small>31 MAR – 06 APR 2025</small><h2>Next week’s workload</h2>
 <div class="legend"><span>Within capacity</span><span>Excess demand</span><span>Daily limit</span></div>
-<div id="bars"></div><p id="take"></p></article>
+<div id="bars"></div><p id="take"></p><p id="risk"></p></article>
 <article class="test"><small>24 – 30 MAR 2025</small><h2>Last week’s test</h2><p>Average absolute error in requests per day. Lower is better.</p>
 <div id="scores"></div><p id="verdict"></p>
-<a href="data/forecasts.csv" download>All forecasts ↓</a></article></div>
+<a href="data/forecasts.csv" download>All forecasts ↓</a><a class="more" href="#research">How much does one week tell you? ↓</a></article></div>
 <section class="table"><div><h2>Daily plan</h2><a id="export" download>Export this plan ↓</a></div>
-<div class="scroll"><table><thead><tr><th>Day</th><th>Expected</th><th>Capacity</th><th>Excess</th><th>Spare</th></tr></thead><tbody id="rows"></tbody></table></div></section>
-<details><summary>How to interpret the plan</summary><p>These fictional counts cover 84 days, three service areas and three types of municipal requests. Choose a group to set capacity to its rounded daily average over the last four observed weeks. Change it to test your own staffing limit.</p><p>For each group the model uses a separate mean for each weekday and fits an ARMA(1,1) model to the remaining variation. The alternative repeats last week’s daily counts. Both methods forecast seven days without seeing the test week. They then refit with all 84 days for the plan above. Group forecasts are fitted independently and may differ from the sum of smaller groups.</p><p>The plan rounds each daily prediction to a whole request. Excess is summed day by day, assuming unused capacity cannot be transferred. The chart shows expected demand, with no allowance for backlog or forecasting uncertainty. One test week provides limited evidence of future accuracy.</p></details>
-</section></main>
-<footer><a href="https://aderovick.github.io/portfolio/">Victor Odhiambo Adero ↗</a><a href="https://aderovick.github.io/monitoring-evaluation/">Monitoring and evaluation ↗</a></footer></body></html>
+<div class="scroll"><table><thead><tr><th>Day</th><th>Expected</th><th>Capacity</th><th>Excess</th><th>Spare</th><th id="chance-head">Chance over</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<details><summary>How to interpret the plan</summary><p>These fictional counts cover 84 days, three service areas and three types of municipal requests. Choose a group to set capacity to its rounded daily average over the last four observed weeks. Change it to test your own staffing limit.</p><p>For each group the model uses a separate mean for each weekday and fits an ARMA(1,1) model to the remaining variation. The alternative repeats last week’s daily counts. Both methods forecast seven days without seeing the test week. They then refit with all 84 days for the plan above. Group forecasts are fitted independently and may differ from the sum of smaller groups.</p><p>The plan rounds each daily prediction to a whole request. Excess is summed day by day, assuming unused capacity cannot be transferred. The bars show expected demand, with no allowance for backlog.</p><p>The chance of overload uses the ARMA model’s forecast error and treats it as normally distributed. It is the chance that the day’s count exceeds the capacity you entered. Adding the seven chances gives the expected number of overloaded days. The upper 90% bound is the forecast plus 1.28 standard errors. The standard errors ignore uncertainty in the weekday averages. One test week provides limited evidence of future accuracy; the research below measures how limited.</p></details>
+</section>
+<!-- research:start -->
+<section class="research" id="research" aria-labelledby="research-title">
+<small>RESEARCH &nbsp; / &nbsp; WORKING PAPER</small>
+<h2 id="research-title">How far can you trust this plan?</h2>
+<p>The working paper <a href="paper.html"><em>Good forecasts, overloaded teams: a known-truth evaluation of the forecasts, one-week checks and capacity rules of a municipal service planner</em></a> re-ran the planner on 100 simulated cities from the same generator. Because the true demand process is known, it could score the forecasts, the one-week check and nine ways of setting capacity against the truth.</p>
+<div class="findings">
+<article><h3>0.73× last week’s error</h3><p>Weekday means plus ARMA cut the error of repeating last week by about a quarter. Its error was within 4.3% of the best possible forecast. The weekday means do most of the work.</p></article>
+<article><h3>One test week: right 84.5% of the time</h3><p>A single test week named the better of the two forecasts in about five cases out of six, and four weeks in 98.6%. No short check can separate methods that differ by a few per cent.</p></article>
+<article><h3>Peak forecast: 68.1% of weeks overloaded</h3><p>A capacity equal to the largest point forecast still left a team with an overloaded day in 68.1% of weeks; the 28-day average did in 98.6%. Each day’s upper 90% bound halved the overloaded days with slightly less capacity.</p></article>
+</div>
+<p>The chance of overload in the daily plan matched what happened. At the default capacity it predicted 3.56 overloaded days per team-week, and 3.42 occurred.</p>
+<div class="links"><a class="primary" href="paper.html">Read the paper</a><a href="paper.pdf">PDF</a><a href="brief.html">Two-page brief</a><a href="CITATION.bib" download>Cite (BibTeX)</a><a href="https://github.com/AderoVick/urban-analytics-suite#reproduce-the-study">Code and data</a></div>
+<p class="note">All data are synthetic. Working paper, 30 December 2026.</p>
+</section>
+<!-- research:end -->
+</main>
+<footer><a href="https://aderovick.github.io/portfolio/">Victor Odhiambo Adero ↗</a><a href="paper.html">Working paper</a><a href="https://aderovick.github.io/monitoring-evaluation/">Monitoring and evaluation ↗</a></footer></body></html>
