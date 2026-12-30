@@ -9,7 +9,7 @@ date: "30 December 2026"
 
 **Victor Odhiambo Adero** · Independent researcher · ORCID [0009-0004-9707-9954](https://orcid.org/0009-0004-9707-9954)  
 Working paper · 30 December 2026 · Simulation study with known truth  
-[Live planner](https://aderovick.github.io/urban-analytics-suite/) · [Code and data](https://github.com/AderoVick/urban-analytics-suite)
+[DOI 10.5281/zenodo.25786007](https://doi.org/10.5281/zenodo.25786007) · [Live planner](https://aderovick.github.io/urban-analytics-suite/) · [Code and data](https://github.com/AderoVick/urban-analytics-suite)
 
 ## Abstract
 

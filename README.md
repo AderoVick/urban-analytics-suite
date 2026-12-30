@@ -2,7 +2,7 @@
 
 **Forecast next week's municipal service requests, set a team's daily capacity, and know how far to trust the plan**
 
-Victor Odhiambo Adero · independent researcher · working paper, 30 December 2026
+Victor Odhiambo Adero · independent researcher · working paper, 30 December 2026 · [DOI 10.5281/zenodo.25786007](https://doi.org/10.5281/zenodo.25786007)
 
 [Service capacity planner](https://aderovick.github.io/urban-analytics-suite/) · [Paper (HTML)](https://aderovick.github.io/urban-analytics-suite/paper.html) · [PDF](https://aderovick.github.io/urban-analytics-suite/paper.pdf) · [Brief](https://aderovick.github.io/urban-analytics-suite/brief.html) · [API reference](app/README.md) · [Portfolio](https://aderovick.github.io/portfolio/)
 
