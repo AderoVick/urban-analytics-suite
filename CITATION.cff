@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this software, its synthetic data or the findings, please cite it as below."
+title: "Urban Analytics Suite"
+abstract: "A municipal service capacity planner, dashboard and API that forecast daily requests by area and service, with a known-truth evaluation of its forecasts, one-week checks and capacity rules on synthetic cities."
+authors:
+  - family-names: Adero
+    given-names: Victor Odhiambo
+    orcid: "https://orcid.org/0009-0004-9707-9954"
+version: 2.0.0
+date-released: 2026-12-30
+repository-code: "https://github.com/AderoVick/urban-analytics-suite"
+url: "https://aderovick.github.io/urban-analytics-suite/"
+license: MIT
+preferred-citation:
+  type: report
+  license: CC-BY-4.0
+  title: "Good forecasts, overloaded teams: a known-truth evaluation of the forecasts, one-week checks and capacity rules of a municipal service planner"
+  authors:
+    - family-names: Adero
+      given-names: Victor Odhiambo
+      orcid: "https://orcid.org/0009-0004-9707-9954"
+  year: 2026
+  url: "https://aderovick.github.io/urban-analytics-suite/paper.html"
+  institution:
+    name: "AderoVick working papers"
+keywords:
+  - demand forecasting
+  - capacity planning
+  - municipal services
+  - service requests
+  - forecast evaluation
+  - prediction intervals
+  - calibration
+  - ARMA
+  - simulation study

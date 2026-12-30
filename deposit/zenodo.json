@@ -1,0 +1,98 @@
+{
+  "metadata": {
+    "title": "Good forecasts, overloaded teams: a known-truth evaluation of the forecasts, one-week checks and capacity rules of a municipal service planner",
+    "publication_date": "2026-12-30",
+    "resource_type": {
+      "id": "publication-preprint"
+    },
+    "creators": [
+      {
+        "person_or_org": {
+          "type": "personal",
+          "given_name": "Victor Odhiambo",
+          "family_name": "Adero",
+          "identifiers": [
+            {
+              "scheme": "orcid",
+              "identifier": "0009-0004-9707-9954"
+            }
+          ]
+        }
+      }
+    ],
+    "description": "Small planning tools for public services often do three things: forecast next week's demand, check the forecast against the week just past, and let a manager choose a daily capacity. Each step is usually judged on one city's history, where the truth is unknown. I evaluate an open-source municipal service planner on synthetic cities made by its own data generator, so that every forecast, check and capacity rule can be scored against the process that produced the data. In 100 simulated cities, with forecasts made at 12 weekly origins for the 16 area and service selections the planner offers (134,400 daily forecasts per method), the planner's forecast (weekday means plus an ARMA(1,1) model) had 0.73 times the mean absolute error of repeating the previous week for area-and-service teams, and its error was within 4.3% of that of an oracle that knows the true process. Almost all of this gain came from the weekday means: the ARMA term cut the city total's error by 6.1% on the first day and by less than 1% from the fourth. A one-week check named the long-run better of the planner's two forecasts in 84.5% of cases but could not tell ARMA from weekday means alone (53.0%). The capacity rule mattered more than the forecast. The planner's default capacity, the mean of the last 28 days, left a team with at least one overloaded day in 98.6% of weeks, and a capacity equal to the largest point forecast still did so in 68.1%. Staffing each day to its upper 90% bound overloaded 8.4% of team-days, against 16.4% for the flat peak, with slightly less capacity. The ARMA ranges were a little narrow (80% ranges held 77.4% of counts and 95% ranges 93.2%), most of all on busy weekdays, but the overload chances they imply were close to what happened: 3.56 expected against 3.42 observed overloaded days per team-week at the default capacity. The planner now shows these chances. All data are synthetic.",
+    "rights": [
+      {
+        "id": "cc-by-4.0"
+      }
+    ],
+    "languages": [
+      {
+        "id": "eng"
+      }
+    ],
+    "subjects": [
+      {
+        "subject": "demand forecasting"
+      },
+      {
+        "subject": "capacity planning"
+      },
+      {
+        "subject": "municipal services"
+      },
+      {
+        "subject": "service requests"
+      },
+      {
+        "subject": "forecast evaluation"
+      },
+      {
+        "subject": "prediction intervals"
+      },
+      {
+        "subject": "calibration"
+      },
+      {
+        "subject": "ARMA"
+      },
+      {
+        "subject": "simulation study"
+      },
+      {
+        "subject": "public-sector operations"
+      }
+    ],
+    "version": "2.0.0",
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/AderoVick/urban-analytics-suite",
+        "scheme": "url",
+        "relation_type": {
+          "id": "issupplementedby"
+        },
+        "resource_type": {
+          "id": "software"
+        }
+      },
+      {
+        "identifier": "https://aderovick.github.io/urban-analytics-suite/paper.html",
+        "scheme": "url",
+        "relation_type": {
+          "id": "isidenticalto"
+        },
+        "resource_type": {
+          "id": "publication-preprint"
+        }
+      }
+    ],
+    "notes": "Includes the paper (PDF and HTML), a two-page brief, the source of the paper, the planner, the experiment code, the saved results and the synthetic data. Code: MIT licence. Paper, figures, data and results: CC BY 4.0."
+  },
+  "access": {
+    "record": "public",
+    "files": "public"
+  },
+  "files": {
+    "enabled": true
+  }
+}

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brief: how far can you trust a weekly service plan? | Victor Odhiambo Adero</title>
+  <meta name="description" content="A two-page summary of a known-truth evaluation of a municipal service planner: its forecasts are close to the best possible, a one-week check is weak evidence, and capacity set from point forecasts overloads teams in most weeks.">
+  <meta name="author" content="Victor Odhiambo Adero">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://aderovick.github.io/urban-analytics-suite/brief.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://aderovick.github.io/urban-analytics-suite/brief.html">
+  <meta property="og:title" content="How far can you trust a weekly service plan?">
+  <meta property="og:description" content="Good forecasts, overloaded teams: what 100 simulated cities show about forecasting and staffing municipal service requests.">
+  <meta property="og:image" content="https://aderovick.github.io/urban-analytics-suite/figures/fig4_capacity.png">
+  <meta property="og:image:alt" content="How often each capacity rule left a team overloaded, against how much spare capacity it needed">
+  <meta property="article:published_time" content="2026-12-30">
+  <link rel="stylesheet" href="assets/paper.css">
+  <style>@media print { @page { size: A4; margin: 12mm 15mm 13mm; } body { font-size: 9.8pt; line-height: 1.45; } h2 { margin-top: .9rem; font-size: 12.5pt; } header.paper { padding: 0 0 .6rem; } .paper-figure img { max-height: 82mm; } ol.recs > li { margin-bottom: .25rem; } .tiles { margin: .8rem 0 .6rem; } }</style>
+</head>
+<body class="brief">
+<nav class="top" aria-label="Site">
+  <div class="wide">
+    <a class="brand" href="https://aderovick.github.io/"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 32 32"><path fill="#d2ee81" d="M1 1h17v11H1zm21 0h9v18h-9zM1 16h8v15H1zm12 0h5v15h-5zm9 7h9v8h-9z"/></svg>AderoVick · Victor Odhiambo Adero</a>
+    <div class="links"><a href="index.html">Planner</a><a href="paper.html">Paper</a><a href="paper.pdf">PDF</a><a class="wide-only" href="CITATION.bib" download>BibTeX</a></div>
+  </div>
+</nav>
+<main>
+  <header class="paper wrap">
+    <div class="kicker">Brief for service managers, analysts and civic technologists</div>
+    <h1>How far can you trust a weekly service plan?</h1>
+    <div class="meta">From the working paper <a href="paper.html"><em>Good forecasts, overloaded teams</em></a> by <a href="https://aderovick.github.io/portfolio/">Victor Odhiambo Adero</a> · 30 December 2026</div>
+    <div class="publication-links no-print"><a href="paper.html">Full paper</a><a href="paper.pdf">PDF</a><a href="CITATION.bib" download>BibTeX</a><a href="https://github.com/AderoVick/urban-analytics-suite">GitHub</a></div>
+  </header>
+
+  <section class="wrap">
+    <h2>The question</h2>
+    <p>A team that handles water, waste or road requests needs to know how many crews to roster next week. Small planning tools forecast each day's requests, show how the forecast did last week and let a manager type in a daily capacity. The <a href="index.html">Urban Analytics Suite planner</a> is one. With real data, nobody knows the true demand, so each of these steps is judged on one noisy history. This study used simulated cities whose true demand process is known, so every step could be checked against the truth.</p>
+
+    <h2>What was tested</h2>
+    <p>100 simulated cities from the planner's own generator: three areas, three services, weekday patterns, disturbances that last a few days, and count noise. At 12 weekly points, the planner's own code forecast all 16 area and service selections a week ahead: <strong>weekday means plus ARMA</strong> (its main forecast), the <strong>previous week</strong> (its alternative), <strong>weekday means alone</strong>, and an <strong>oracle</strong> that knows the true process and shows the error no method can avoid. Nine rules for setting capacity were scored on how often they left a team overloaded and how much capacity they left idle.</p>
+
+    <div class="tiles">
+      <div class="tile"><strong>0.73×</strong><span>the error of repeating last week, within 4.3% of the best possible forecast</span></div>
+      <div class="tile"><strong>84.5%</strong><span>of one-week checks named the better of the planner's two forecasts</span></div>
+      <div class="tile"><strong>68.1%</strong><span>of weeks had an overloaded day when capacity matched the largest point forecast</span></div>
+    </div>
+
+    <h2>What we found</h2>
+    <ol class="recs">
+      <li><strong>The forecast is good, and simple.</strong> The planner's forecast cut the error of repeating last week by about a quarter at every level. The weekday averages did nearly all the work; the ARMA term helped only on the first two or three days.</li>
+      <li><strong>One week is a fair first look, not a verdict.</strong> A single test week picked the better forecast about five times in six; four weeks did so 98.6% of the time. When two methods differ by only a few per cent, even twelve weeks pick the better one only 60.0% of the time.</li>
+      <li><strong>Average capacity means overload most days.</strong> The 28-day average left a team overloaded on 48.8% of days. Even the largest point forecast left an overloaded day in 68.1% of weeks, because demand is above even a good forecast about half the time.</li>
+      <li><strong>Plan to a range, by the day.</strong> Setting each day's capacity at its upper 90% bound overloaded 8.4% of days, against 16.4% for a flat level at the largest point forecast, with slightly less capacity.</li>
+      <li><strong>The overload chances can be trusted roughly as stated.</strong> At the default capacity they predicted 3.56 overloaded days per week and 3.42 occurred. The planner now shows them for every day.</li>
+    </ol>
+
+    <figure class="paper-figure">
+      <img src="figures/fig4_capacity.png" alt="Scatter chart: share of weeks with at least one overloaded day against capacity above average demand. The planner default overloads nearly every week with no extra capacity. Flat levels from the ARMA forecast overload fewer weeks as capacity rises. A level set for each day at its upper 90% bound needs less extra capacity than a flat level for a similar share of overloaded days.">
+      <figcaption>How often each capacity rule left a team overloaded, against the spare capacity it needed. Orange: the planner's old default; blue: one level for the week; aqua: a level for each day; grey: the oracle's rules.</figcaption>
+    </figure>
+
+    <h2>What to do</h2>
+    <ul>
+      <li>Forecast with weekday averages; add a time series model only if it is cheap and gives you error bars.</li>
+      <li>Never staff to the average or to the point forecast. Staff to an upper bound you choose, such as 90%.</li>
+      <li>Where rosters allow, set capacity day by day rather than one level for the week.</li>
+      <li>Compare forecasting methods over many weeks before switching; one bad week is not evidence.</li>
+    </ul>
+
+    <h2>Caveats</h2>
+    <p>All data are synthetic, from the planner's own generator: no holidays, trends or reporting changes. Real requests are harder to forecast, and request rates differ between neighbourhoods for reasons other than need. Capacity is counted in requests, not crew hours. The code reruns every number.</p>
+
+    <div class="cta">
+      <p><strong>Planning service capacity from your own request data?</strong> <a href="index.html">Try the planner</a>, <a href="https://github.com/AderoVick/urban-analytics-suite">get the code</a> or <a href="https://aderovick.github.io/#contact">contact Victor</a> to adapt it to your service.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">© 2026 <a href="https://aderovick.github.io/portfolio/">Victor Odhiambo Adero</a>. Paper, figures and data CC BY 4.0; code MIT. · <a href="https://github.com/AderoVick/urban-analytics-suite">Source on GitHub</a></div>
+</footer>
+</body>
+</html>
