@@ -7,3 +7,8 @@ __pycache__/
 .DS_Store
 data/generated/*
 reports/*
+.pytest_cache/
+
+# research study: per-seed working files and the Zenodo upload bundle
+results/work/
+deposit/*.zip

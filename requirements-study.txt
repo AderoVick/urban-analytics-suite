@@ -1,0 +1,6 @@
+# Extra packages for experiments/ (the study, figures, paper and PDF)
+-r requirements.txt
+scipy>=1.11,<2
+matplotlib>=3.8,<4
+Markdown>=3.5,<4
+pypdf>=4,<8
