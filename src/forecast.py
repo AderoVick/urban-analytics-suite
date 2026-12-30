@@ -44,24 +44,43 @@ def daily(frame: pd.DataFrame, area: str = "All", category: str = "All") -> pd.S
     return frame.groupby("date")["count"].sum().asfreq("D")
 
 
-def _week(history: pd.Series) -> pd.DataFrame:
+def forecast_week(history: pd.Series) -> pd.DataFrame:
+    """Forecast the seven days after ``history`` with every method the suite offers.
+
+    Columns: ``arma`` (weekday means plus ARMA(1,1), clipped at zero, the planner's
+    default), ``baseline`` (the same days last week), ``weekday`` (weekday means alone),
+    ``arma_raw`` (the ARMA forecast before clipping) and ``sd`` (the ARMA model's
+    forecast standard error, which ignores uncertainty in the weekday means).
+    """
     # Estimate seasonality afresh at each origin. No future values enter the fit.
-    weekdays = history.groupby(history.index.dayofweek).mean()
+    weekdays = history.groupby(history.index.day_of_week).mean()
     next_days = pd.date_range(history.index[-1], periods=HORIZON + 1)[1:]
-    expected = weekdays.loc[next_days.dayofweek].to_numpy()
-    deviations = history.astype(float) - weekdays.loc[history.index.dayofweek].to_numpy()
+    # A writable float copy: pandas 3 returns read-only views from to_numpy().
+    seasonal = weekdays.loc[next_days.day_of_week].to_numpy(dtype=float, copy=True)
+    expected = seasonal.copy()
+    sd = np.zeros(HORIZON)
+    deviations = history.astype(float) - weekdays.loc[history.index.day_of_week].to_numpy()
     if deviations.abs().max() > 1e-10:
         model = fit_arma(deviations, 1, 1)
         if not model.mle_retvals["converged"]:
             raise ValueError("The ARMA model did not converge.")
-        expected += np.asarray(model.forecast(steps=HORIZON))
-    if not np.isfinite(expected).all():
+        prediction = model.get_forecast(steps=HORIZON)
+        expected += np.asarray(prediction.predicted_mean)
+        sd = np.asarray(prediction.se_mean, dtype=float)
+    if not (np.isfinite(expected).all() and np.isfinite(sd).all()):
         raise ValueError("Invalid forecast values.")
     return pd.DataFrame({
         "date": next_days,
         "arma": np.maximum(expected, 0),
         "baseline": history.iloc[-HORIZON:].to_numpy(),
+        "weekday": seasonal,
+        "arma_raw": expected,
+        "sd": sd,
     })
+
+
+def _week(history: pd.Series) -> pd.DataFrame:
+    return forecast_week(history)[["date", "arma", "baseline", "sd"]]
 
 
 def evaluate(series: pd.Series) -> pd.DataFrame:
@@ -76,7 +95,7 @@ def evaluate(series: pd.Series) -> pd.DataFrame:
     test["phase"] = "test"
     future = _week(series)
     future["phase"] = "forecast"
-    return pd.concat([test, future], ignore_index=True)[["date", "phase", "actual", "arma", "baseline"]]
+    return pd.concat([test, future], ignore_index=True)[["date", "phase", "actual", "arma", "baseline", "sd"]]
 
 
 def scores(result: pd.DataFrame) -> dict:
@@ -100,7 +119,7 @@ def export():
         tables.append(result)
         print(area, category, scores(result))
     pd.concat(tables).to_csv(
-        OUTPUT, columns=["date", "area", "category", "phase", "actual", "arma", "baseline"],
+        OUTPUT, columns=["date", "area", "category", "phase", "actual", "arma", "baseline", "sd"],
         index=False, date_format="%Y-%m-%d", float_format="%.6f", lineterminator="\n",
     )
 

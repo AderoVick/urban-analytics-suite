@@ -48,6 +48,7 @@ def _result(area, category):
             "actual": int(row.actual) if row.phase == "test" else None,
             "arma": float(row.arma),
             "baseline": int(row.baseline),
+            "sd": float(row.sd),
         })
     return {
         "synthetic": True,

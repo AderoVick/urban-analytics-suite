@@ -37,6 +37,7 @@ async def test_forecast(client):
     assert len(data["rows"]) == 14
     assert data["rows"][7]["actual"] is None
     assert data["scores"]["arma"]["mae"] >= 0
+    assert all(row["sd"] >= 0 for row in data["rows"])
 
 
 async def test_bad_group(client):
