@@ -51,7 +51,7 @@
     <ol class="recs">
       <li><strong>The forecast is good, and simple.</strong> The planner's forecast cut the error of repeating last week by about a quarter at every level. The weekday averages did nearly all the work; the ARMA term helped only on the first two or three days.</li>
       <li><strong>One week is a fair first look, not a verdict.</strong> A single test week picked the better forecast about five times in six; four weeks did so {{agree_arma_vs_baseline_all_4}}% of the time. When two methods differ by only a few per cent, even twelve weeks pick the better one only {{agree_arma_vs_weekday_all_12}}% of the time.</li>
-      <li><strong>Average capacity means overload most days.</strong> The 28-day average left a team overloaded on {{oday_team_default}}% of days. Even the largest point forecast left an overloaded day in {{oweek_team_peak_point}}% of weeks, because demand is above even a good forecast about half the time.</li>
+      <li><strong>Average capacity means overload most weeks.</strong> The 28-day average left a team overloaded on {{oday_team_default}}% of days, and in {{oweek_team_default}}% of weeks at least once. Even the largest point forecast left an overloaded day in {{oweek_team_peak_point}}% of weeks, because on the busiest day demand comes in above even a good forecast about half the time.</li>
       <li><strong>Plan to a range, by the day.</strong> Setting each day's capacity at its upper 90% bound overloaded {{oday_team_daily_q90}}% of days, against {{oday_team_peak_point}}% for a flat level at the largest point forecast, with slightly less capacity.</li>
       <li><strong>The overload chances can be trusted roughly as stated.</strong> At the default capacity they predicted {{pp_dpred_team_default}} overloaded days per week and {{pp_dobs_team_default}} occurred. The planner now shows them for every day.</li>
     </ol>
@@ -70,7 +70,7 @@
     </ul>
 
     <h2>Caveats</h2>
-    <p>All data are synthetic, from the planner's own generator: no holidays, trends or reporting changes. Real requests are harder to forecast, and request rates differ between neighbourhoods for reasons other than need. Capacity is counted in requests, not crew hours. The code reruns every number.</p>
+    <p>All data are synthetic, from the planner's own generator: no holidays, trends or reporting changes. Real requests are probably harder to forecast, and request rates differ between neighbourhoods for reasons other than need. Capacity is counted in requests, not crew hours. The code reruns every number.</p>
 
     <div class="cta">
       <p><strong>Planning service capacity from your own request data?</strong> <a href="index.html">Try the planner</a>, <a href="{{repo_url}}">get the code</a> or <a href="https://aderovick.github.io/#contact">contact Victor</a> to adapt it to your service.</p>

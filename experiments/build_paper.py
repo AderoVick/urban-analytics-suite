@@ -192,8 +192,12 @@ def paper_values() -> dict:
             v[f"{key}_abs"] = v[key][1:]
     checks(acc, ev, iv, cap)
     for h in (4, 5, 6, 7):
-        if float(k[f"gainwd_city_{h}"].replace(MINUS, "-")) >= 1 or float(k[f"gainwd_team_{h}"].replace(MINUS, "-")) >= 1:
-            raise SystemExit("ARMA gains 1% or more after day 3; revise the abstract and Section 5.1")
+        if abs(float(k[f"gainwd_city_{h}"].replace(MINUS, "-"))) >= 1 or abs(float(k[f"gainwd_team_{h}"].replace(MINUS, "-"))) >= 1:
+            raise SystemExit("ARMA changes the error by 1% or more after day 3; revise the abstract and Section 5.1")
+    if float(k["oracle_median_maxdiff"]) >= 0.5:
+        raise SystemExit("the oracle's median and mean differ in MAE; revise Section 4.2")
+    if not 30 <= int(k["bias_surge_share"]) <= 70:
+        raise SystemExit("the surge's share of the bias is no longer about half; revise Section 5.1")
     if k["longrun_arma_beats_baseline"] != "16":
         raise SystemExit("ARMA does not beat the previous week for every selection; revise Section 5.2")
     return v
@@ -228,7 +232,7 @@ def checks(acc, ev, iv, cap) -> None:
         raise SystemExit("ARMA intervals are no longer close to nominal; revise Section 5.3")
 
 
-README_RESULTS = """A known-truth simulation ({{seeds}} synthetic cities × {{origins}} weekly forecasts × {{series}} series, {{forecasts_scored}} daily forecasts per method) re-ran the planner's two forecasts and four capacity rules against the process that generated the data.
+README_RESULTS = """A known-truth simulation ({{seeds}} synthetic cities × {{origins}} weekly forecasts × {{series}} series, {{forecasts_scored}} daily forecasts per method) scored the planner's two forecasts, weekday means alone and an oracle that knows the true process, and nine ways of setting capacity, against the process that generated the data.
 
 | Series | ARMA: MAE vs previous week | Weekday means only: MAE vs previous week | One week's check names the better of ARMA and previous week | ARMA 80% / 95% range coverage |
 |---|---:|---:|---:|---:|
@@ -236,9 +240,9 @@ README_RESULTS = """A known-truth simulation ({{seeds}} synthetic cities × {{or
 | City total | {{relmae_city_arma}} | {{relmae_city_weekday}} | {{agree_arma_vs_baseline_city_1}}% | {{cov_arma80_city}}% / {{cov_arma95_city}}% |
 
 * **The planner's forecast is sound.** Weekday means plus ARMA cut the error of the previous-week forecast by about a quarter at every level, and stayed within {{excessmae_team}}% of the oracle's error for teams.
-* **The ARMA term adds little beyond day two.** Weekday means alone were almost as accurate; a single week's check could not tell the two apart ({{agree_arma_vs_weekday_all_1}}% of one-week checks named the long-run winner, close to a coin toss).
+* **The ARMA term adds little to the weekday means.** Weekday means alone were almost as accurate; a single week's check could not tell the two apart ({{agree_arma_vs_weekday_all_1}}% of one-week checks named the long-run winner, close to a coin toss).
 * **The default capacity overloads nearly every week.** Setting capacity to the mean of the last 28 days left a team with at least one overloaded day in {{oweek_team_default}}% of weeks. Covering the largest point forecast cut that to {{oweek_team_peak_point}}%; covering the largest upper 90% bound cut it to {{oweek_team_peak_q90}}%, for {{capratio_team_peak_q90}}× the average demand in capacity.
-* **The ranges can be trusted.** ARMA's 80% and 95% ranges held the count {{cov_arma80_all}}% and {{cov_arma95_all}}% of the time, so the planner now shows each day's chance of overload.
+* **The ranges are slightly narrow but usable.** ARMA's 80% and 95% ranges held the count {{cov_arma80_all}}% and {{cov_arma95_all}}% of the time, falling shortest on busy weekdays. The overload chances they imply matched what happened ({{pp_dpred_team_default}} predicted against {{pp_dobs_team_default}} observed overloaded days per team-week at the default capacity), so the planner now shows each day's chance of overload.
 
 All data are synthetic. The oracle knows the true process and shows the error no method can remove."""
 

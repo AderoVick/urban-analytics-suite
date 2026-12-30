@@ -19,7 +19,7 @@ How many daily requests can a service team handle before demand exceeds its capa
 ## Key results
 
 <!-- key-results:start -->
-A known-truth simulation (100 synthetic cities × 12 weekly forecasts × 16 series, 134,400 daily forecasts per method) re-ran the planner's two forecasts and four capacity rules against the process that generated the data.
+A known-truth simulation (100 synthetic cities × 12 weekly forecasts × 16 series, 134,400 daily forecasts per method) scored the planner's two forecasts, weekday means alone and an oracle that knows the true process, and nine ways of setting capacity, against the process that generated the data.
 
 | Series | ARMA: MAE vs previous week | Weekday means only: MAE vs previous week | One week's check names the better of ARMA and previous week | ARMA 80% / 95% range coverage |
 |---|---:|---:|---:|---:|
@@ -27,9 +27,9 @@ A known-truth simulation (100 synthetic cities × 12 weekly forecasts × 16 seri
 | City total | 0.73 | 0.74 | 82.9% | 76.2% / 92.8% |
 
 * **The planner's forecast is sound.** Weekday means plus ARMA cut the error of the previous-week forecast by about a quarter at every level, and stayed within 4.3% of the oracle's error for teams.
-* **The ARMA term adds little beyond day two.** Weekday means alone were almost as accurate; a single week's check could not tell the two apart (53.0% of one-week checks named the long-run winner, close to a coin toss).
+* **The ARMA term adds little to the weekday means.** Weekday means alone were almost as accurate; a single week's check could not tell the two apart (53.0% of one-week checks named the long-run winner, close to a coin toss).
 * **The default capacity overloads nearly every week.** Setting capacity to the mean of the last 28 days left a team with at least one overloaded day in 98.6% of weeks. Covering the largest point forecast cut that to 68.1%; covering the largest upper 90% bound cut it to 15.9%, for 1.61× the average demand in capacity.
-* **The ranges can be trusted.** ARMA's 80% and 95% ranges held the count 77.4% and 93.2% of the time, so the planner now shows each day's chance of overload.
+* **The ranges are slightly narrow but usable.** ARMA's 80% and 95% ranges held the count 77.4% and 93.2% of the time, falling shortest on busy weekdays. The overload chances they imply matched what happened (3.56 predicted against 3.42 observed overloaded days per team-week at the default capacity), so the planner now shows each day's chance of overload.
 
 All data are synthetic. The oracle knows the true process and shows the error no method can remove.
 <!-- key-results:end -->

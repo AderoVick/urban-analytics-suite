@@ -273,6 +273,9 @@ def main() -> None:
     k["city_ratio_longrun"] = fmt(city.ae_arma.mean() / city.ae_baseline.mean())
     k["app_week_ratio"] = fmt(APP_WEEK["arma"] / APP_WEEK["baseline"])
     k["app_week_pct"] = fmt(100 * (ratio <= APP_WEEK["arma"] / APP_WEEK["baseline"]).mean(), 0)
+    pct = int(k["app_week_pct"])
+    suffix = "th" if 10 <= pct % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(pct % 10, "th")
+    k["app_week_pct_ord"] = f"{pct}{suffix}"
     k["city_week_mae_arma_p05"], k["city_week_mae_arma_p95"] = (fmt(q) for q in city.ae_arma.quantile([.05, .95]))
     k["city_baseline_wins"] = fmt(100 * (city.ae_baseline < city.ae_arma).mean(), 1)
     team = w[w.level == "team"]
@@ -308,6 +311,18 @@ def main() -> None:
     for m in ("weekday", "arma"):
         k[f"bias_surge_{m}"] = fmt((tm[m] - tm.actual)[surge].mean())
         k[f"bias_other_{m}"] = fmt((tm[m] - tm.actual)[~surge].mean())
+    err = tm.arma - tm.actual
+    k["bias_surge_share"] = fmt(100 * err[surge].sum() / err.sum(), 0)
+    # the oracle's point forecast is the true mean; the true median minimises absolute error
+    gaps = []
+    for lev in LEVELS:
+        x = d[d.level == lev]
+        mae_mean, mae_median = np.abs(x.o_mean - x.actual).mean(), np.abs(x.o_q500 - x.actual).mean()
+        gaps.append(100 * abs(mae_mean - mae_median) / mae_mean)
+    k["oracle_median_maxdiff"] = fmt(max(gaps), 2)
+    # the ARMA standard error barely changes over the week
+    sdh = d[d.level == "team"].groupby("h").sd.mean()
+    k["sd_team_h1"], k["sd_team_h7"] = fmt(sdh.loc[1]), fmt(sdh.loc[7])
     # every forecast week runs Monday to Sunday, so h is also the day of the week
     hp = hor.pivot_table(index=["level", "h"], columns="method", values="mae").reset_index()
     for _, r in hp.iterrows():
